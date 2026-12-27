@@ -37,4 +37,20 @@ public class UserService {
 		
 		
 	}
+	
+	public User update(Long id, User obj) {
+		User entity = repository.getReferenceById(id);
+		upDateData(entity, obj);
+		return repository.save(entity);
+		
+			
+		
+	}
+	private void upDateData(User entity, User obj) {
+		
+		entity.setName(obj.getName());
+		entity.setEmail(obj.getEmail());
+		entity.setPhone(obj.getPhone());
+		
+	}
 }
